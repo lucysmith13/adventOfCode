@@ -1,18 +1,24 @@
 import csv
+from collections import Counter
+
+counts = Counter()
 
 list = []
-with open("day1.csv") as csvfile:
+with open("c:/Users/lucya/OneDrive - Cardiff University/[00] Year 1/CM5106/Advent of Code/day1.csv", encoding="utf-8-sig") as csvfile:
     rdr = csv.reader(csvfile)
     for row in rdr:
-        list.append(row)
+        counts[row[0]] += 1
 
-list = sorted(list, reverse=True)
-print(list)
-top3 = []
-while len(top3) != 3:
-    for i in range(0, len(list) + 1):
-        if list[i] == list[i - 1]:
-            top3.append(list[i])
+top3 = counts.most_common()[:-3-1:-1] 
 
-print(top3)
+numbers = []
+for value, count in top3:
+    numbers.append(value)
+
+result = 1
+for num in numbers:
+    result *=int(num)
+
+print(result)
+
 
